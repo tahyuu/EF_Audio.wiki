@@ -23,3 +23,9 @@ yum install -y ffmpeg
 ffmpeg -version
 
 ```
+
+### 3, How to transfer MP4 to mp3.
+
+```
+ffmpeg -i video.mp4 -vn  -acodec libmp3lame -ac 2 -qscale:a 4 -ar 48000  audio.mp3
+```
