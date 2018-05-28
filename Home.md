@@ -29,3 +29,87 @@ ffmpeg -version
 ```
 ffmpeg -i video.mp4 -vn  -acodec libmp3lame -ac 2 -qscale:a 4 -ar 48000  audio.mp3
 ```
+
+### 4, Tampermonkey istall in firefox
+
+### 5, the Download LRC code.
+
+```javascript
+// ==UserScript==
+
+// @name           Download LRC
+
+// @namespace      http://corporate.ef.com/
+
+// @include        *
+
+// @require        http://code.jquery.com/jquery.js
+
+// ==/UserScript==
+
+var totalStr=''
+
+var befStr=''
+
+var aftStr=''
+
+var startTime='00:00'
+
+var endTime=''
+
+$(function() {
+
+   function show(){
+
+    if ($(".mejs-subtitles-content").text())
+
+    {
+
+        //alert("ready");
+
+        //alert ($(".mejs-subtitles-content").html())
+
+        //startTime=$(".mejs-currenttime").text().substr(0,5)
+
+        aftStr= $(".mejs-subtitles-content").text();
+
+        if (befStr!=aftStr)
+
+        {
+            //alert(startTime)
+
+            endTime=$(".mejs-currenttime").text().substr(0,5);
+
+            if (befStr!="")
+            {
+                totalStr=totalStr+"\["+startTime+"\]\["+endTime+"\]"+befStr+"\n";
+                startTime=$(".mejs-currenttime").text().substr(0,5);
+            }
+            befStr=aftStr
+        }
+
+    }
+
+   }
+
+setInterval(show,500);
+
+var r= $('<input id="button1" type="button" value="GET LRC"/>');
+
+$("body").append(r);
+
+$("#button1").click(function(){
+
+//totalStr=totalStr+befStr+"\n"
+//endTime=$(".mejs-duration").text().substr(0,5);
+totalStr=totalStr+"\["+startTime+"\]\["+endTime+"\]"+befStr+"\n";
+
+alert(totalStr);
+
+totalStr=''
+
+});
+
+});
+
+``` 
